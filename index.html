@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>&gt;_JAKUSHI_TO_JAKKETSU ｜ 雀士から雀傑へ昇段するための5要素</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#0a0806;
+  --bg-card:#15110c;
+  --bg-card-2:#1f1810;
+  --ink:#ece2cc;
+  --ink-mute:#8f8167;
+  --ink-deep:#5a4f3d;
+  --ac:#ff6b1a;
+  --ac-soft:#ffa560;
+  --ac-13:rgba(255,107,26,.13);
+  --ac-22:rgba(255,165,96,.22);
+  --ac-08:rgba(255,107,26,.08);
+  --line:rgba(255,107,26,.18);
+  --line-soft:rgba(255,165,96,.1);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Noto Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.85;letter-spacing:.02em;overflow-x:hidden}
+
+/* Site header */
+.site-header{padding:18px 24px 20px;position:sticky;top:0;z-index:50;background:rgba(10,8,6,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.12em;display:inline-flex;align-items:center;gap:10px}
+.site-brand .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);animation:dotPulse 2s ease-in-out infinite}
+.site-brand .gt{color:var(--ac)}
+.site-tag{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:.18em;text-transform:uppercase}
+@keyframes dotPulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--ac)}50%{opacity:.5;box-shadow:0 0 12px var(--ac)}}
+
+/* Tab Nav */
+.video-nav{background:rgba(10,8,6,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 16px;display:flex;justify-content:flex-start;gap:0;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:60px;z-index:49;max-width:1100px;margin:0 auto}
+.video-nav button{display:inline-flex;align-items:center;gap:8px;padding:14px 16px;background:none;border:none;border-bottom:2px solid transparent;color:var(--ink-mute);font-family:var(--mono);font-weight:500;font-size:.78em;letter-spacing:.1em;cursor:pointer;transition:all .2s;white-space:nowrap;text-transform:uppercase}
+.video-nav button:hover{color:var(--ac-soft)}
+.video-nav button.active{color:var(--ac);border-bottom-color:var(--ac);font-weight:700}
+.video-nav button .nidx{color:var(--ink-deep);font-weight:700}
+.video-nav button.active .nidx{color:var(--ac-soft)}
+
+.content-area{max-width:1000px;margin:0 auto;padding:0 24px 120px;position:relative}
+.section{display:none;padding:80px 0 40px;position:relative}
+.section.active{display:block}
+
+/* Marquee */
+.bg-marquee{position:absolute;left:0;right:0;width:100vw;margin-left:calc(50% - 50vw);padding:0;overflow:hidden;pointer-events:none;user-select:none;font-family:var(--mono);font-size:clamp(48px,9vw,92px);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ac-13);white-space:nowrap;z-index:0}
+.bg-marquee.top{top:0}
+.bg-marquee.bot{bottom:0}
+.bg-marquee-track{display:flex;gap:32px;animation:marquee 60s linear infinite;will-change:transform}
+.bg-marquee-track.alt{animation-direction:reverse;animation-duration:80s;color:rgba(255,165,96,.09)}
+.bg-marquee .sep{color:var(--ac-13);padding:0 8px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.section-inner{position:relative;z-index:1}
+
+/* Prompt */
+.prompt{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px}
+.prompt .gt{color:var(--ac)}
+.prompt .num{color:var(--ac);font-weight:700}
+.prompt .label{color:var(--ink-mute)}
+.prompt .cursor{display:inline-block;width:8px;height:14px;background:var(--ac);box-shadow:0 0 6px rgba(255,107,26,.5);animation:blink 1s steps(1) infinite;margin-left:4px}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* Display heading */
+.h-display{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.35;letter-spacing:.005em;color:var(--ink);margin-bottom:18px}
+.h-display .ac{color:var(--ac)}
+.h-display .br-after::after{content:'';display:block;width:48px;height:2px;background:var(--ac);margin-top:24px;box-shadow:0 0 12px rgba(255,107,26,.4)}
+
+.lede{font-size:15px;color:var(--ink-mute);font-weight:500;line-height:1.95;margin-bottom:32px;letter-spacing:.04em}
+.lede .em{color:var(--ink);font-weight:700}
+.lede .ac{color:var(--ac);font-weight:700}
+
+/* Card */
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:4px;padding:32px 28px;margin-bottom:20px;position:relative;box-shadow:0 0 0 1px var(--ac-08) inset, 0 16px 40px -20px rgba(0,0,0,.7)}
+.card::before{content:'';position:absolute;top:-1px;left:24px;width:48px;height:2px;background:var(--ac);box-shadow:0 0 8px rgba(255,107,26,.5)}
+.card-title{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ac-soft);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card-title .gt{color:var(--ac)}
+.card-h{font-size:22px;font-weight:800;color:var(--ink);line-height:1.5;margin-bottom:14px;letter-spacing:.01em}
+.card-h .ac{color:var(--ac)}
+.card-body{font-size:15px;line-height:1.95;color:var(--ink);letter-spacing:.03em}
+.card-body strong{color:var(--ac-soft);font-weight:800}
+.card-body em{font-style:normal;color:var(--ac);font-weight:700;background:var(--ac-13);padding:0 6px;border-radius:2px}
+
+/* FV */
+.fv{position:relative;padding:60px 0 100px;overflow:hidden}
+.fv-inner{max-width:1000px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.fv-eyebrow{font-family:var(--mono);font-size:12px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.fv-eyebrow::before{content:'';width:24px;height:1px;background:var(--ac)}
+.fv-title{font-size:clamp(34px,6.5vw,64px);font-weight:900;line-height:1.3;letter-spacing:.005em;color:var(--ink);margin-bottom:28px}
+.fv-title .ac{color:var(--ac)}
+.fv-title .hl{background:linear-gradient(transparent 64%,rgba(255,107,26,.5) 64% 92%,transparent 92%);padding:0 4px}
+.fv-sub{font-size:17px;line-height:2;color:var(--ink-mute);max-width:640px;margin-bottom:40px;letter-spacing:.04em}
+.fv-sub .em{color:var(--ink);font-weight:700}
+.fv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.fv-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ac-soft);background:var(--ac-13);border:1px solid var(--line);padding:6px 12px;text-transform:uppercase;font-weight:600}
+.fv-meta{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--mono);font-size:11px;color:var(--ink-deep);letter-spacing:.12em;text-transform:uppercase}
+.fv-meta span strong{color:var(--ac);font-weight:700;margin-left:8px}
+
+/* Pain card */
+.pain-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px}
+.pain-card{background:var(--bg-card);border:1px solid var(--line);padding:24px 22px;border-radius:4px;position:relative;transition:all .25s}
+.pain-card:hover{border-color:var(--ac);background:var(--bg-card-2);transform:translateY(-2px)}
+.pain-card .pidx{font-family:var(--mono);font-size:11px;color:var(--ac);letter-spacing:.15em;font-weight:700;margin-bottom:14px;display:block}
+.pain-card .pttl{font-size:16px;font-weight:800;color:var(--ink);line-height:1.6;margin-bottom:10px}
+.pain-card .pdesc{font-size:13px;color:var(--ink-mute);line-height:1.85}
+@media(max-width:760px){.pain-list{grid-template-columns:1fr}}
+
+/* Numbered list */
+.num-list{display:grid;gap:12px;margin-top:14px}
+.num-item{display:grid;grid-template-columns:80px 1fr;gap:24px;align-items:start;padding:24px 26px;background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:0 4px 4px 0;transition:all .25s}
+.num-item:hover{background:var(--bg-card-2)}
+.num-item .nidx{font-family:var(--mono);font-size:36px;font-weight:800;color:var(--ac);line-height:1;letter-spacing:.05em}
+.num-item .ntop{font-size:11px;font-family:var(--mono);color:var(--ink-deep);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.num-item .nname{font-size:17px;font-weight:800;color:var(--ink);line-height:1.6;margin-bottom:8px}
+.num-item .ndesc{font-size:13px;color:var(--ink-mute);line-height:1.85}
+.num-item .nname .ac{color:var(--ac-soft)}
+@media(max-width:560px){.num-item{grid-template-columns:1fr;gap:8px;padding:20px}.num-item .nidx{font-size:28px}}
+
+/* Steps */
+.step-list{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.step-item{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:24px 16px;border-bottom:1px solid var(--line);align-items:start}
+.step-num{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ac);letter-spacing:.1em}
+.step-content strong{display:block;font-weight:800;font-size:16px;color:var(--ink);margin-bottom:6px;letter-spacing:.01em}
+.step-content p{font-size:14px;color:var(--ink-mute);line-height:1.95}
+.step-content p .em{color:var(--ac-soft);font-weight:700}
+
+/* Definition */
+.def-box{background:linear-gradient(135deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--line);border-left:3px solid var(--ac);padding:20px 24px;margin:14px 0;border-radius:0 4px 4px 0;position:relative}
+.def-box::before{content:'> DEFINITION';position:absolute;top:-9px;left:18px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.18em;background:var(--bg);color:var(--ac);padding:2px 8px}
+.def-box .term{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--ac);padding:3px 10px;letter-spacing:.1em;margin-right:10px;text-transform:uppercase}
+.def-box .body{font-size:14px;color:var(--ink);line-height:1.85;margin-top:8px;letter-spacing:.03em}
+.def-box .body strong{color:var(--ac-soft);font-weight:800}
+
+/* Alert */
+.alert{padding:16px 20px;border-radius:2px;margin:14px 0;font-size:13px;line-height:1.85;letter-spacing:.03em;background:var(--bg-card);border:1px solid var(--line);position:relative;padding-left:48px}
+.alert::before{position:absolute;left:18px;top:16px;font-family:var(--mono);font-weight:800;font-size:13px}
+.alert.tip{border-left:3px solid #4ade80}
+.alert.tip::before{content:'TIP';color:#4ade80;letter-spacing:.1em}
+.alert.warn{border-left:3px solid #fbbf24}
+.alert.warn::before{content:'!';color:#fbbf24;font-size:18px;left:22px}
+.alert.info{border-left:3px solid var(--ac)}
+.alert.info::before{content:'i';color:var(--ac);font-size:18px;left:22px;font-style:italic}
+.alert strong{color:var(--ink);font-weight:800}
+
+/* Compare table */
+.info-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;font-family:var(--sans)}
+.info-table th{background:var(--bg-card-2);color:var(--ac-soft);padding:12px 14px;text-align:left;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.info-table td{padding:14px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+.info-table tr:last-child td{border-bottom:none}
+.info-table .ok{color:#4ade80;font-weight:700;font-family:var(--mono)}
+.info-table .ng{color:#f87171;font-weight:700;font-family:var(--mono)}
+.info-table .num{font-weight:800;color:var(--ac);font-family:var(--mono)}
+
+/* Two col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.two-col-box{padding:20px 22px;border:1px solid var(--line);background:var(--bg-card);border-radius:4px;position:relative}
+.two-col-box.merit{border-top:3px solid #4ade80}
+.two-col-box.demerit{border-top:3px solid #f87171}
+.two-col-box .label{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;display:inline-block}
+.two-col-box.merit .label{color:#4ade80}
+.two-col-box.demerit .label{color:#f87171}
+.two-col-box .ttl{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;line-height:1.5}
+.two-col-box .body{font-size:13px;line-height:1.9;color:var(--ink-mute)}
+.two-col-box .body strong{color:var(--ac-soft);font-weight:700}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}}
+
+/* Flow */
+.flow-boxes{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:20px 0}
+.flow-box{padding:14px 18px;background:var(--bg-card);border:1px solid var(--line);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink);text-align:center;line-height:1.5;text-transform:uppercase;border-radius:2px}
+.flow-box.accent{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+.flow-arrow{color:var(--ac);font-family:var(--mono);font-weight:700;font-size:14px}
+
+/* Example */
+.example-box{background:linear-gradient(135deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--ac);padding:24px 26px;margin:18px 0;position:relative;border-radius:2px}
+.example-box::before{content:'> ANSWER';position:absolute;top:-9px;left:18px;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.18em;background:var(--bg);color:var(--ac);padding:2px 10px}
+.example-box .ex-title{font-weight:800;color:var(--ink);margin-bottom:14px;font-size:17px;display:flex;align-items:center;gap:10px}
+.example-box .ex-body{font-size:14px;line-height:1.95;color:var(--ink);letter-spacing:.03em}
+.example-box .ex-body strong{color:var(--ac-soft);font-weight:800}
+.example-box .keyphrase{display:inline-block;font-family:var(--mono);background:var(--ac);color:var(--bg);padding:3px 12px;font-weight:800;letter-spacing:.05em;font-size:13px}
+
+/* Checklist */
+.checklist{background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--ac);padding:24px 26px;margin:18px 0;border-radius:0 2px 2px 0}
+.checklist-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:14px}
+.checklist li{list-style:none;padding:10px 0 10px 32px;font-size:14px;color:var(--ink);position:relative;line-height:1.85;border-bottom:1px dashed var(--line)}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{content:'[ x ]';position:absolute;left:0;top:10px;color:var(--ac);font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.05em}
+.checklist li strong{color:var(--ac-soft);font-weight:800}
+
+/* Resource link */
+.video-link-card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--line);padding:20px 24px;margin-bottom:12px;transition:all .25s;color:var(--ink);border-radius:2px}
+.video-link-card:hover{border-color:var(--ac);background:var(--bg-card-2);transform:translateX(4px)}
+.video-link-card .vc-source{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ac);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.video-link-card .vc-source::before{content:'>';color:var(--ac)}
+.video-link-card .vc-title{font-size:15px;font-weight:800;color:var(--ink);line-height:1.6;margin-bottom:6px}
+.video-link-card .vc-desc{font-size:12px;color:var(--ink-mute);line-height:1.85}
+.video-link-card .vc-arrow{font-family:var(--mono);color:var(--ac);font-size:14px;float:right;margin-top:-22px}
+
+/* Tile */
+.tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:54px;background:linear-gradient(145deg,#FAF6EC 0%,#F2EAD4 55%,#EDE5CC 100%);border:2px solid #C8B99A;border-radius:5px;box-shadow:2px 3px 6px rgba(0,0,0,.55),inset 0 1px 2px rgba(255,255,255,.9);flex-shrink:0;user-select:none;font-family:'Hiragino Mincho ProN',serif;position:relative}
+.tile .tn{font-weight:700;line-height:1}
+.tile .ts{font-weight:700;font-size:.55rem;line-height:1;margin-top:2px}
+.tile.m .tn{font-size:1.2rem;color:#C81818}.tile.m .ts{color:#A01010}
+.tile.p .tn{display:none}.tile.p .ts{display:none}
+.tile.s .tn{display:none}.tile.s .ts{display:none}
+.tile.z .tn{font-size:1.15rem}
+.tile.z.chun .tn{color:#C81818}
+.tile.z.hat .tn{color:#1A6820}
+.tile.z.haku .tn{color:#2A2A2A;border:1.5px solid #888;border-radius:3px;padding:1px 4px;font-size:.72rem}
+.tile.z.east .tn,.tile.z.south .tn,.tile.z.west .tn,.tile.z.north .tn{color:#1A1A7A}
+.tile.waiting{box-shadow:0 0 14px 6px rgba(255,107,26,.85),2px 3px 6px rgba(0,0,0,.55);border-color:var(--ac);transform:translateY(-6px)}
+.tile.safe{border-color:#43a047;box-shadow:0 0 10px 3px rgba(67,160,71,.7),2px 3px 6px rgba(0,0,0,.5)}
+.tile.danger{border-color:#e53935;box-shadow:0 0 10px 3px rgba(229,57,53,.7),2px 3px 6px rgba(0,0,0,.5)}
+.tile.suji{border-color:#f9a825;box-shadow:0 0 10px 3px rgba(249,168,37,.7),2px 3px 6px rgba(0,0,0,.5)}
+.tile.discarded{opacity:.55;transform:scale(.9)}
+
+/* Pin dots */
+.p-dots{position:relative;width:28px;height:40px;flex-shrink:0}
+.p-dot{position:absolute;width:8px;height:8px;border-radius:50%;border:1.5px solid #1A3A9A;background:radial-gradient(circle at 38% 35%,#F0D870 0%,#C8A840 55%,#7A6010 100%);transform:translate(-50%,-50%)}
+.p-dots.p1 .p-dot:nth-child(1){top:50%;left:50%}
+.p-dots.p2 .p-dot:nth-child(1){top:25%;left:50%}.p-dots.p2 .p-dot:nth-child(2){top:75%;left:50%}
+.p-dots.p3 .p-dot:nth-child(1){top:22%;left:72%}.p-dots.p3 .p-dot:nth-child(2){top:50%;left:50%}.p-dots.p3 .p-dot:nth-child(3){top:78%;left:28%}
+.p-dots.p4 .p-dot:nth-child(1){top:24%;left:28%}.p-dots.p4 .p-dot:nth-child(2){top:24%;left:72%}.p-dots.p4 .p-dot:nth-child(3){top:76%;left:28%}.p-dots.p4 .p-dot:nth-child(4){top:76%;left:72%}
+.p-dots.p5 .p-dot:nth-child(1){top:18%;left:28%}.p-dots.p5 .p-dot:nth-child(2){top:18%;left:72%}.p-dots.p5 .p-dot:nth-child(3){top:50%;left:50%}.p-dots.p5 .p-dot:nth-child(4){top:82%;left:28%}.p-dots.p5 .p-dot:nth-child(5){top:82%;left:72%}
+.p-dots.p6 .p-dot:nth-child(1){top:17%;left:28%}.p-dots.p6 .p-dot:nth-child(2){top:17%;left:72%}.p-dots.p6 .p-dot:nth-child(3){top:50%;left:28%}.p-dots.p6 .p-dot:nth-child(4){top:50%;left:72%}.p-dots.p6 .p-dot:nth-child(5){top:83%;left:28%}.p-dots.p6 .p-dot:nth-child(6){top:83%;left:72%}
+.p-dots.p7 .p-dot:nth-child(1){top:14%;left:18%}.p-dots.p7 .p-dot:nth-child(2){top:14%;left:50%}.p-dots.p7 .p-dot:nth-child(3){top:14%;left:82%}.p-dots.p7 .p-dot:nth-child(4){top:50%;left:50%}.p-dots.p7 .p-dot:nth-child(5){top:86%;left:18%}.p-dots.p7 .p-dot:nth-child(6){top:86%;left:50%}.p-dots.p7 .p-dot:nth-child(7){top:86%;left:82%}
+.p-dots.p8 .p-dot:nth-child(1){top:11%;left:28%}.p-dots.p8 .p-dot:nth-child(2){top:11%;left:72%}.p-dots.p8 .p-dot:nth-child(3){top:37%;left:28%}.p-dots.p8 .p-dot:nth-child(4){top:37%;left:72%}.p-dots.p8 .p-dot:nth-child(5){top:63%;left:28%}.p-dots.p8 .p-dot:nth-child(6){top:63%;left:72%}.p-dots.p8 .p-dot:nth-child(7){top:89%;left:28%}.p-dots.p8 .p-dot:nth-child(8){top:89%;left:72%}
+.p-dots.p9 .p-dot:nth-child(1){top:14%;left:17%}.p-dots.p9 .p-dot:nth-child(2){top:14%;left:50%}.p-dots.p9 .p-dot:nth-child(3){top:14%;left:83%}.p-dots.p9 .p-dot:nth-child(4){top:50%;left:17%}.p-dots.p9 .p-dot:nth-child(5){top:50%;left:50%}.p-dots.p9 .p-dot:nth-child(6){top:50%;left:83%}.p-dots.p9 .p-dot:nth-child(7){top:86%;left:17%}.p-dots.p9 .p-dot:nth-child(8){top:86%;left:50%}.p-dots.p9 .p-dot:nth-child(9){top:86%;left:83%}
+
+/* Sou sticks */
+.s-sticks{position:relative;width:28px;height:40px;flex-shrink:0}
+.s-stick{position:absolute;width:8px;height:14px;border-radius:3px;background:linear-gradient(to bottom,#48A830 0%,#2A7A1A 50%,#1A5210 100%);box-shadow:inset 1px 0 2px rgba(255,255,255,.3);transform:translate(-50%,-50%)}
+.s-sticks.s1 .s-stick:nth-child(1){top:68%;left:50%;height:22px}
+.s-sticks.s1::after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#E8C76B,#8A6820);border:1.5px solid #C8A84B;top:26%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.s-sticks.s2 .s-stick:nth-child(1){top:25%;left:50%}.s-sticks.s2 .s-stick:nth-child(2){top:75%;left:50%}
+.s-sticks.s3 .s-stick:nth-child(1){top:18%;left:50%}.s-sticks.s3 .s-stick:nth-child(2){top:50%;left:50%}.s-sticks.s3 .s-stick:nth-child(3){top:82%;left:50%}
+.s-sticks.s4 .s-stick:nth-child(1){top:28%;left:30%}.s-sticks.s4 .s-stick:nth-child(2){top:28%;left:70%}.s-sticks.s4 .s-stick:nth-child(3){top:72%;left:30%}.s-sticks.s4 .s-stick:nth-child(4){top:72%;left:70%}
+.s-sticks.s5 .s-stick:nth-child(1){top:18%;left:30%}.s-sticks.s5 .s-stick:nth-child(2){top:18%;left:70%}.s-sticks.s5 .s-stick:nth-child(3){top:50%;left:50%}.s-sticks.s5 .s-stick:nth-child(4){top:82%;left:30%}.s-sticks.s5 .s-stick:nth-child(5){top:82%;left:70%}
+.s-sticks.s6 .s-stick:nth-child(1){top:18%;left:30%}.s-sticks.s6 .s-stick:nth-child(2){top:18%;left:70%}.s-sticks.s6 .s-stick:nth-child(3){top:50%;left:30%}.s-sticks.s6 .s-stick:nth-child(4){top:50%;left:70%}.s-sticks.s6 .s-stick:nth-child(5){top:82%;left:30%}.s-sticks.s6 .s-stick:nth-child(6){top:82%;left:70%}
+.s-sticks.s7 .s-stick:nth-child(1){top:14%;left:30%}.s-sticks.s7 .s-stick:nth-child(2){top:14%;left:70%}.s-sticks.s7 .s-stick:nth-child(3){top:38%;left:30%}.s-sticks.s7 .s-stick:nth-child(4){top:38%;left:70%}.s-sticks.s7 .s-stick:nth-child(5){top:62%;left:30%}.s-sticks.s7 .s-stick:nth-child(6){top:62%;left:70%}.s-sticks.s7 .s-stick:nth-child(7){top:86%;left:50%}
+.s-sticks.s8 .s-stick:nth-child(1){top:11%;left:30%}.s-sticks.s8 .s-stick:nth-child(2){top:11%;left:70%}.s-sticks.s8 .s-stick:nth-child(3){top:37%;left:30%}.s-sticks.s8 .s-stick:nth-child(4){top:37%;left:70%}.s-sticks.s8 .s-stick:nth-child(5){top:63%;left:30%}.s-sticks.s8 .s-stick:nth-child(6){top:63%;left:70%}.s-sticks.s8 .s-stick:nth-child(7){top:89%;left:30%}.s-sticks.s8 .s-stick:nth-child(8){top:89%;left:70%}
+.s-sticks.s9 .s-stick:nth-child(1){top:14%;left:17%}.s-sticks.s9 .s-stick:nth-child(2){top:14%;left:50%}.s-sticks.s9 .s-stick:nth-child(3){top:14%;left:83%}.s-sticks.s9 .s-stick:nth-child(4){top:50%;left:17%}.s-sticks.s9 .s-stick:nth-child(5){top:50%;left:50%}.s-sticks.s9 .s-stick:nth-child(6){top:50%;left:83%}.s-sticks.s9 .s-stick:nth-child(7){top:86%;left:17%}.s-sticks.s9 .s-stick:nth-child(8){top:86%;left:50%}.s-sticks.s9 .s-stick:nth-child(9){top:86%;left:83%}
+
+/* Hand board */
+.hand-board{background:linear-gradient(145deg,#1a3a2a,#0f2418);border:1px solid rgba(67,160,71,.3);border-radius:4px;padding:18px 16px 24px;overflow-x:auto;margin:16px 0;box-shadow:inset 0 2px 12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,107,26,.05);position:relative}
+.hand-board::before{content:'> HAND_BOARD';position:absolute;top:-9px;left:14px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.18em;background:var(--bg);color:#4ade80;padding:2px 8px}
+.hand-label{font-family:var(--mono);font-size:11px;color:#86efac;margin-bottom:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.hand-label .meta{font-weight:500;color:var(--ink-deep);margin-left:10px;font-size:.92em;text-transform:none}
+.hand{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;padding:4px 0}
+.hblock{display:flex;gap:3px;padding:8px 8px 22px;border-radius:4px;align-items:flex-end;position:relative}
+.hblock.mentsu{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.4)}
+.hblock.taatsu{background:rgba(100,190,255,.1);border:1px dashed rgba(100,190,255,.45)}
+.hblock.jantai{background:rgba(255,100,100,.1);border:1px solid rgba(255,100,100,.4)}
+.hblock.yonren{background:rgba(255,107,26,.15);border:1.5px solid rgba(255,107,26,.55);box-shadow:0 0 8px rgba(255,107,26,.2)}
+.hblock.nakabukure{background:rgba(255,165,96,.12);border:1.5px solid rgba(255,165,96,.5)}
+.hblock.isolated{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+.hblock.bad{background:rgba(248,113,113,.1);border:1px dashed rgba(248,113,113,.55)}
+.hblock-lbl{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.85);white-space:nowrap;font-weight:700;background:rgba(0,0,0,.5);padding:1px 6px;letter-spacing:.05em;text-transform:uppercase}
+.wait-explain{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;background:rgba(0,0,0,.35);border-radius:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.wait-explain-txt{font-family:var(--mono);font-size:11px;color:var(--ac-soft);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.caption-box{background:rgba(0,0,0,.35);border:1px solid var(--line);padding:12px 16px;margin-top:12px;font-size:13px;color:var(--ink);line-height:1.85;letter-spacing:.03em;border-radius:2px}
+.caption-box strong{color:var(--ac-soft);font-weight:700}
+.arrow-lbl{color:var(--ac);font-weight:900;font-family:var(--mono)}
+
+/* Keyform */
+.keyform-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.keyform-card{background:var(--bg-card);border:1px solid var(--line);border-top:3px solid var(--ac);padding:24px 22px;border-radius:0 0 4px 4px;text-align:center}
+.keyform-card .kf-label{font-family:var(--mono);font-size:10px;color:var(--ac);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+.keyform-card .kf-tiles{display:flex;justify-content:center;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.keyform-card .kf-name{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.keyform-card .kf-desc{font-size:12px;color:var(--ink-mute);line-height:1.7}
+@media(max-width:560px){.keyform-grid{grid-template-columns:1fr}}
+
+@media(max-width:560px){
+  .tile{width:34px;height:46px}
+  .tile .tn{font-size:1rem}
+  .p-dots,.s-sticks{width:24px;height:34px}
+  .p-dot{width:7px;height:7px}
+  .s-stick{width:7px;height:12px}
+  .hblock{padding:6px 5px 22px}
+  .card{padding:24px 20px}
+  .num-item{padding:18px}
+  .pain-card{padding:20px 18px}
+  .video-nav{padding:0 8px}
+  .video-nav button{padding:12px 10px;font-size:.7em}
+}
+
+.video-nav::-webkit-scrollbar,.hand-board::-webkit-scrollbar{height:4px}
+.video-nav::-webkit-scrollbar-track,.hand-board::-webkit-scrollbar-track{background:var(--bg)}
+.video-nav::-webkit-scrollbar-thumb,.hand-board::-webkit-scrollbar-thumb{background:var(--ac);border-radius:2px}
+
+/* Rin */
+.rin-intro-card{display:grid;grid-template-columns:220px 1fr;gap:32px;background:linear-gradient(135deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:6px;padding:28px 32px;margin:40px 0 8px;align-items:center;position:relative;box-shadow:inset 0 0 0 1px var(--ac-08),0 16px 40px -20px rgba(0,0,0,.7)}
+.rin-intro-card::before{content:'> INSTRUCTOR_PROFILE';position:absolute;top:-10px;left:24px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.18em;background:var(--bg);color:var(--ac);padding:2px 10px}
+.rin-intro-img{width:220px;aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,var(--ac-13) 0%,transparent 70%)}
+.rin-intro-img img{width:100%;display:block;filter:drop-shadow(0 8px 18px rgba(255,107,26,.35)) drop-shadow(0 0 0 transparent)}
+.rin-intro-text .name{font-size:26px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:.02em;line-height:1.3}
+.rin-intro-text .name .ac{color:var(--ac)}
+.rin-intro-text .name .ruby{font-size:.5em;color:var(--ink-mute);font-weight:700;letter-spacing:.18em;margin-left:8px;font-family:var(--mono)}
+.rin-intro-text .role{font-family:var(--mono);font-size:11px;color:var(--ac-soft);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+.rin-intro-text .quote{font-size:14px;color:var(--ink);line-height:1.95;letter-spacing:.03em;border-left:2px solid var(--ac);padding-left:14px}
+.rin-intro-text .quote em{font-style:normal;color:var(--ac);font-weight:700;background:var(--ac-13);padding:0 5px;border-radius:2px}
+.rin-intro-text .quote strong{color:var(--ac-soft);font-weight:800}
+
+.rin-dialog{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:flex-end;margin:24px 0 28px}
+.rin-avatar{width:110px;aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,var(--ac-13) 0%,transparent 65%)}
+.rin-avatar img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(255,107,26,.3))}
+.rin-bubble{position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:6px;padding:16px 20px 18px;font-size:14px;line-height:1.85;color:var(--ink);letter-spacing:.03em;box-shadow:inset 0 0 0 1px var(--ac-08);margin-bottom:8px}
+.rin-bubble::before{content:'';position:absolute;left:-9px;bottom:18px;width:0;height:0;border-style:solid;border-width:8px 10px 8px 0;border-color:transparent var(--line) transparent transparent}
+.rin-bubble::after{content:'';position:absolute;left:-7px;bottom:18px;width:0;height:0;border-style:solid;border-width:7px 9px 7px 0;border-color:transparent var(--bg-card) transparent transparent}
+.rin-bubble strong{color:var(--ac-soft);font-weight:800}
+.rin-bubble em{font-style:normal;color:var(--ac);font-weight:700;background:var(--ac-13);padding:0 5px;border-radius:2px}
+.rin-name{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.rin-name::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac)}
+.rin-name .tag{color:var(--ink-deep);font-weight:500;letter-spacing:.1em;margin-left:4px}
+
+@media(max-width:680px){
+  .rin-intro-card{grid-template-columns:1fr;gap:18px;padding:24px;text-align:left}
+  .rin-intro-img{width:160px;margin:0 auto}
+  .rin-dialog{grid-template-columns:84px 1fr;gap:12px}
+  .rin-avatar{width:84px}
+  .rin-bubble{padding:14px 16px;font-size:13px}
+  .rin-bubble::before{bottom:14px}
+  .rin-bubble::after{bottom:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <span class="site-brand"><span class="dot"></span><span class="gt">&gt;</span> Mahjong Lecture</span>
+    <span class="site-tag">Jakushi → Jakketsu / v1.0</span>
+  </div>
+</header>
+
+<nav class="video-nav">
+  <button class="active" onclick="showSection('intro',this)"><span class="nidx">00</span> _INTRO</button>
+  <button onclick="showSection('sec1',this)"><span class="nidx">01</span> _EFFICIENCY</button>
+  <button onclick="showSection('sec2',this)"><span class="nidx">02</span> _PUSH_PULL</button>
+  <button onclick="showSection('sec3',this)"><span class="nidx">03</span> _DEFENSE</button>
+  <button onclick="showSection('sec4',this)"><span class="nidx">04</span> _NAKI</button>
+  <button onclick="showSection('sec5',this)"><span class="nidx">05</span> _RANK</button>
+  <button onclick="showSection('summary',this)"><span class="nidx">06</span> _SUMMARY</button>
+  <button onclick="showSection('videos',this)"><span class="nidx">07</span> _RESOURCES</button>
+</nav>
+
+<main class="content-area">
+
+<!-- ━━━━━━━━━━━━ INTRO ━━━━━━━━━━━━ -->
+<section id="intro" class="section active fv">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+      <span>&gt;_JAKUSHI_TO_JAKKETSU</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="fv-inner section-inner">
+    <div class="fv-eyebrow">EP.02 / RANK_UP_GUIDE</div>
+    <h1 class="fv-title">
+      <span class="ac">雀士</span>から、<br>
+      <span class="ac">雀傑</span>へ。<br>
+      <span class="hl">行ったり来たり</span>を終わらせる、5つの鍵。
+    </h1>
+    <p class="fv-sub">
+      昇段ptが貯まらないのは、<span class="em">運ではなく技術</span>のせい。<br>
+      雀傑昇段に必要なのは、<span class="em">攻め2 / 守り2 / 全体観1</span> ＝ たった5つの基本要素。<br>
+      この5つを知ってるかどうかで、<span class="em">半年経っても雀士のまま</span>か、<span class="em">サクッと雀傑</span>かが決まります。
+    </p>
+    <div class="fv-tags">
+      <span class="fv-tag">#雀魂</span>
+      <span class="fv-tag">#段位戦</span>
+      <span class="fv-tag">#雀傑昇段</span>
+      <span class="fv-tag">#中級者向け</span>
+      <span class="fv-tag">#5要素</span>
+    </div>
+    <div class="fv-meta">
+      <span>RUNTIME <strong>05 章</strong></span>
+      <span>LEVEL <strong>★★★☆☆</strong></span>
+      <span>TARGET <strong>雀傑昇段</strong></span>
+    </div>
+
+    <div class="rin-intro-card">
+      <div class="rin-intro-img"><img src="character/rin_01_hero.png" alt="講師の凛"></div>
+      <div class="rin-intro-text">
+        <div class="name">凛<span class="ruby">RIN</span></div>
+        <div class="role">// MAHJONG_INSTRUCTOR / 段位戦コーチ</div>
+        <div class="quote">
+          こんにちは、講師の<strong>凛</strong>です。<br>
+          雀士帯で<em>停滞している方</em>って、実は「アガれない」のではなく、<strong>守りと判断</strong>でジワジワ pt を吐き出していることがほとんどなんです。<br>
+          今回はその出血を止める、<strong>5つの最重要スキル</strong>を一緒に見ていきましょう。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-marquee bot">
+    <div class="bg-marquee-track alt">
+      <span>$ rank --up jakketsu</span><span class="sep">|</span>
+      <span>// stop_losing_points</span><span class="sep">|</span>
+      <span>$ rank --up jakketsu</span><span class="sep">|</span>
+      <span>// stop_losing_points</span><span class="sep">|</span>
+      <span>$ rank --up jakketsu</span><span class="sep">|</span>
+      <span>// stop_losing_points</span><span class="sep">|</span>
+    </div>
+  </div>
+
+  <div style="margin-top:60px">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">00</span> <span class="label">_PAIN_POINTS</span> <span class="cursor"></span></div>
+    <h2 class="h-display">こんな雀士、<br><span class="ac">していませんか？</span></h2>
+    <p class="lede">雀傑になれない人の悩みは、だいたい<span class="em">3パターン</span>に集約される。<br>あなたの停滞も、たぶんこの中にあります。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_03_think.png" alt="凛・思考"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// 03_THINK</span></div>
+        <div class="rin-bubble">
+          ……どれかひとつくらい、<strong>身に覚えありませんか？</strong><br>
+          実はこれ、麻雀の才能ではなく <em>「優先順位の知識不足」</em> でほぼ説明がつきます。<br>
+          逆に言えば、<strong>5つの優先順位</strong>を知るだけで風景が変わります。
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-list">
+      <div class="pain-card">
+        <span class="pidx">PAIN.01</span>
+        <div class="pttl">アガれるけど<br>ラスも引く</div>
+        <div class="pdesc">和了率は悪くないのに、放銃で全部吐き出す。トータルで pt が伸びない。</div>
+      </div>
+      <div class="pain-card">
+        <span class="pidx">PAIN.02</span>
+        <div class="pttl">押し引きの<br>基準が曖昧</div>
+        <div class="pdesc">「押すか降りるか」を毎回フィーリングで決めている。だから安定しない。</div>
+      </div>
+      <div class="pain-card">
+        <span class="pidx">PAIN.03</span>
+        <div class="pttl">鳴いた途端<br>手詰まり</div>
+        <div class="pdesc">仕掛けたら役無し・打点無し・形無しの三重苦。鳴き判断のモノサシが無い。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:80px">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">01</span> <span class="label">_LEARN</span> <span class="cursor"></span></div>
+    <h2 class="h-display">この講座で身につく、<br><span class="ac">5つの力。</span></h2>
+    <p class="lede">攻め2・守り2・全体観1 のバランス設計。<br>これが揃えば、雀傑昇段は <span class="em">時間の問題</span> です。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_02_point.png" alt="凛・解説"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// 02_POINT</span></div>
+        <div class="rin-bubble">
+          全5章で扱うのは、<strong>雀士帯の打ち手が一番抜けているところ</strong>だけ。<br>
+          下に並んだ <em>5つのスキル</em> を、ひとつずつ自分の打ち方に組み込んでみてください。<br>
+          順番通りに進めると、章が進むほど<strong>視野が広がる</strong>構成になっています。
+        </div>
+      </div>
+    </div>
+
+    <div class="num-list">
+      <div class="num-item">
+        <div class="nidx">01</div>
+        <div>
+          <div class="ntop">SKILL / EFFICIENCY</div>
+          <div class="nname"><span class="ac">牌効率</span>の基礎 — シャンテン数とブロック構成</div>
+          <div class="ndesc">役を追うより先に、まず手を「整える」感覚。受け入れ枚数で打牌を決める習慣を作る。</div>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="nidx">02</div>
+        <div>
+          <div class="ntop">SKILL / DECISION</div>
+          <div class="nname"><span class="ac">押し引き</span>判断 — 無理に攻めない</div>
+          <div class="ndesc">放銃の半分は「降りるべきところで押した結果」。3つの押し条件と3つの降り条件で迷いを消す。</div>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="nidx">03</div>
+        <div>
+          <div class="ntop">SKILL / DEFENSE</div>
+          <div class="nname"><span class="ac">ベタオリ</span>と安全牌選択 — 現物・スジ・壁</div>
+          <div class="ndesc">放銃しなければ最低でも3着。安全度ランクを覚えるだけで、ラス回避力が一気に上がる。</div>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="nidx">04</div>
+        <div>
+          <div class="ntop">SKILL / NAKI</div>
+          <div class="nname"><span class="ac">鳴き</span>判断 — 仕掛ける／仕掛けない</div>
+          <div class="ndesc">役・打点・速度の3軸でしか鳴かない。役なし副露を撲滅すれば、それだけで打牌が締まる。</div>
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="nidx">05</div>
+        <div>
+          <div class="ntop">SKILL / OVERVIEW</div>
+          <div class="nname"><span class="ac">順位意識</span>と局収支 — ラス回避＞トップ</div>
+          <div class="ndesc">雀傑帯の pt は「ラス回避」と「2着以上」で稼ぐ。点棒状況別の方針を持つ。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SEC1: 牌効率 ━━━━━━━━━━━━ -->
+<section id="sec1" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+      <span>&gt;_HAI_KORITSU</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.01</span> <span class="label">_HAI_KORITSU</span> <span class="cursor"></span></div>
+    <h2 class="h-display">牌効率 ＝ <span class="ac">受け入れ枚数</span><br>で打牌を決める。</h2>
+    <p class="lede">「役を作る」より先に、まず<span class="em">手を整える</span>。<br>シャンテン数とブロック構成で、打牌から迷いを消す。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_02_point.png" alt="凛・解説"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.01 OPEN</span></div>
+        <div class="rin-bubble">
+          雀士帯で一番多い悩み、それは <em>「手が遅い」</em>。<br>
+          原因はシンプルで、<strong>打牌をフィーリングで決めている</strong>からなんです。<br>
+          まずはシャンテン数とブロック理論。これを覚えれば、毎巡迷う時間が<strong>ぐっと減ります</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <span class="term">SHANTEN</span>
+      <div class="body">
+        <strong>テンパイまで、あと何枚交換が必要かを示す数字</strong>。アガリ形は4面子1雀頭＝5ブロック。<br>
+        テンパイ ＝ 0シャンテン。1シャンテン ＝ あと1枚有効牌を引けばテンパイ。
+      </div>
+    </div>
+
+    <div class="def-box">
+      <span class="term">5BLOCK</span>
+      <div class="body">
+        手牌は <strong>4面子＋1雀頭＝5ブロック</strong> に整理することがゴール。<br>
+        ブロックが6つ以上 ＝ どれかが要らない。この「過不足」を意識するだけで、打牌の優先度が見える。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> COMPARE / 良形ターツ vs 愚形ターツ</div>
+      <h3 class="card-h">同じ「ターツ1個」でも、<span class="ac">受け入れに4倍差</span></h3>
+
+      <div class="hand-board">
+        <div class="hand-label">A. 両面ターツ — 4-5m <span class="meta">受け入れ：3m / 6m</span></div>
+        <div class="hand">
+          <div class="hblock taatsu">
+            <span class="t-render" data-tile="m4"></span>
+            <span class="t-render" data-tile="m5"></span>
+            <span class="hblock-lbl">RYANMEN</span>
+          </div>
+        </div>
+        <div class="wait-explain">
+          <span class="wait-explain-txt">面子化の有効牌:</span>
+          <span class="t-render" data-tile="m3" data-state="waiting"></span>
+          <span class="t-render" data-tile="m6" data-state="waiting"></span>
+          <span class="wait-explain-txt">2種8枚</span>
+        </div>
+      </div>
+
+      <div class="hand-board">
+        <div class="hand-label">B. カンチャン — 4-6m <span class="meta">受け入れ：5m のみ</span></div>
+        <div class="hand">
+          <div class="hblock bad">
+            <span class="t-render" data-tile="m4"></span>
+            <span class="t-render" data-tile="m6"></span>
+            <span class="hblock-lbl">KANCHAN</span>
+          </div>
+        </div>
+        <div class="wait-explain">
+          <span class="wait-explain-txt">面子化の有効牌:</span>
+          <span class="t-render" data-tile="m5" data-state="waiting"></span>
+          <span class="wait-explain-txt">1種4枚</span>
+        </div>
+        <div class="caption-box">
+          見た目は同じ「ターツ1個」だが、<strong>4-5m は 8枚受け、4-6m は 4枚受け</strong>。半分。<br>
+          さらにペンチャン（1-2m / 8-9m）はそれぞれ <strong>3 or 7 の片側受けのみ</strong> = カンチャンと同等の弱さ。
+        </div>
+      </div>
+
+      <table class="info-table">
+        <tr><th>FORM</th><th>例</th><th>有効牌</th><th>枚数</th><th>JUDGE</th></tr>
+        <tr><td>両面（リャンメン）</td><td>4-5m</td><td>3m / 6m</td><td class="num">8</td><td class="ok">GOOD</td></tr>
+        <tr><td>嵌張（カンチャン）</td><td>4-6m</td><td>5m</td><td class="num">4</td><td class="ng">BAD</td></tr>
+        <tr><td>辺張（ペンチャン）</td><td>1-2m</td><td>3m</td><td class="num">4</td><td class="ng">BAD</td></tr>
+        <tr><td>対子（トイツ）</td><td>5p-5p</td><td>5p</td><td class="num">2</td><td>HEAD候補</td></tr>
+      </table>
+
+      <div class="alert tip">
+        <strong>覚え方：</strong>「両面 ＞ 対子 ＞ カンチャン ≧ ペンチャン」。迷ったら<strong>両面ターツを最優先で残す</strong>。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> CASE / 良い1シャンテン vs 悪い1シャンテン</div>
+      <h3 class="card-h">同じ1シャンテンでも、<span class="ac">中身は別物</span></h3>
+
+      <div class="hand-board">
+        <div class="hand-label">A. 良形1シャンテン <span class="meta">テンパイ時に両面確定</span></div>
+        <div class="hand">
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="m2"></span>
+            <span class="t-render" data-tile="m3"></span>
+            <span class="t-render" data-tile="m4"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock taatsu">
+            <span class="t-render" data-tile="m6"></span>
+            <span class="t-render" data-tile="m7"></span>
+            <span class="hblock-lbl">RYANMEN</span>
+          </div>
+          <div class="hblock taatsu">
+            <span class="t-render" data-tile="p4"></span>
+            <span class="t-render" data-tile="p5"></span>
+            <span class="hblock-lbl">RYANMEN</span>
+          </div>
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="s7"></span>
+            <span class="t-render" data-tile="s8"></span>
+            <span class="t-render" data-tile="s9"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock jantai">
+            <span class="t-render" data-tile="zE"></span>
+            <span class="t-render" data-tile="zE"></span>
+            <span class="hblock-lbl">HEAD</span>
+          </div>
+        </div>
+        <div class="wait-explain">
+          <span class="wait-explain-txt">テンパイ有効牌:</span>
+          <span class="t-render" data-tile="m5" data-state="waiting"></span>
+          <span class="t-render" data-tile="m8" data-state="waiting"></span>
+          <span class="t-render" data-tile="p3" data-state="waiting"></span>
+          <span class="t-render" data-tile="p6" data-state="waiting"></span>
+          <span class="wait-explain-txt">4種16枚</span>
+        </div>
+      </div>
+
+      <div class="hand-board">
+        <div class="hand-label">B. 悪形1シャンテン <span class="meta">テンパイしても愚形待ち</span></div>
+        <div class="hand">
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="m5"></span>
+            <span class="t-render" data-tile="m6"></span>
+            <span class="t-render" data-tile="m7"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock bad">
+            <span class="t-render" data-tile="p1"></span>
+            <span class="t-render" data-tile="p2"></span>
+            <span class="hblock-lbl">PEN</span>
+          </div>
+          <div class="hblock bad">
+            <span class="t-render" data-tile="p5"></span>
+            <span class="t-render" data-tile="p7"></span>
+            <span class="hblock-lbl">KAN</span>
+          </div>
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="s3"></span>
+            <span class="t-render" data-tile="s4"></span>
+            <span class="t-render" data-tile="s5"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock jantai">
+            <span class="t-render" data-tile="zN"></span>
+            <span class="t-render" data-tile="zN"></span>
+            <span class="hblock-lbl">HEAD</span>
+          </div>
+        </div>
+        <div class="wait-explain">
+          <span class="wait-explain-txt">テンパイ有効牌:</span>
+          <span class="t-render" data-tile="p3" data-state="waiting"></span>
+          <span class="t-render" data-tile="p6" data-state="waiting"></span>
+          <span class="wait-explain-txt">2種8枚</span>
+        </div>
+        <div class="caption-box">
+          見た目はどちらも1シャンテン。<strong>受け入れは A=16枚 vs B=8枚</strong>、テンパイ率はおよそ <strong>2倍</strong>違う。<br>
+          さらに B はテンパイしても <strong>ペン3p or カン6p</strong> の愚形 ── アガリ率はそこからもう一段下がる。
+        </div>
+      </div>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_04_alert.png" alt="凛・重要ポイント"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.01 KEYPOINT</span></div>
+        <div class="rin-bubble">
+          雀士帯で停滞している方の手は、ほぼ100％ <strong>B型</strong>。<br>
+          手数（枚数）だけ揃って、<em>中身がスカスカ</em>です。<br>
+          打牌に迷ったら<strong>「受け入れ枚数」</strong>を数える ── これだけで他の打ち手を一段抜けます。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SEC2: 押し引き ━━━━━━━━━━━━ -->
+<section id="sec2" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+      <span>&gt;_PUSH_PULL</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.02</span> <span class="label">_PUSH_PULL</span> <span class="cursor"></span></div>
+    <h2 class="h-display">押し引き ＝ <span class="ac">期待値</span><br>で攻守を切り替える。</h2>
+    <p class="lede">放銃の<span class="em">大半</span>は、降りるべき局面で押した結果。<br>「押す3条件」「降りる3条件」を覚えるだけで、放銃率は半減する。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_03_think.png" alt="凛・思考"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.02 OPEN</span></div>
+        <div class="rin-bubble">
+          押し引きって、<em>麻雀で一番奥が深い</em>テーマなんですが ──<br>
+          雀傑昇段に必要なレベルなら、<strong>たった3つの条件</strong>を覚えるだけで十分です。<br>
+          逆に、これを知らずに押すと<strong>ハネ満放銃</strong>みたいな最悪事故が増えます。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> RULE / 押し引きの3軸</div>
+      <h3 class="card-h">この<span class="ac">3つの軸</span>で考える</h3>
+      <div class="flow-boxes">
+        <div class="flow-box accent">手の価値</div>
+        <div class="flow-arrow">×</div>
+        <div class="flow-box accent">テンパイまで</div>
+        <div class="flow-arrow">×</div>
+        <div class="flow-box accent">相手の脅威度</div>
+      </div>
+      <div class="alert info">
+        <strong>3軸の積。</strong>「自分の手の価値」が高くて「あと少しでテンパイ」かつ「相手がそんなに高そうじゃない」なら押す。どれか1つでも欠けたら<strong>降り寄り</strong>。
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="two-col-box merit">
+        <div class="label">[PUSH] 押す3条件</div>
+        <div class="ttl">この3つが揃ったら押す</div>
+        <div class="body">
+          ① <strong>自分テンパイ／良形1シャンテン</strong><br>
+          ② <strong>打点5200点以上</strong>（リーチ＋ドラ／役＋ドラ など）<br>
+          ③ <strong>相手リーチが先制 or 親リーチでない</strong>
+        </div>
+      </div>
+      <div class="two-col-box demerit">
+        <div class="label">[PULL] 降りる3条件</div>
+        <div class="ttl">どれか1つでも当てはまれば降り</div>
+        <div class="body">
+          ① <strong>2シャンテン以上</strong>で押す価値が薄い<br>
+          ② <strong>愚形・打点なし</strong>のテンパイ ／ ノミ手<br>
+          ③ <strong>親リーチ／ダブルリーチ</strong>を受けている
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> COMPARE / リーチを受けたとき</div>
+      <h3 class="card-h">手の状態別、<span class="ac">押し引きマトリクス</span></h3>
+
+      <table class="info-table">
+        <tr><th>自分の状態</th><th>子リーチ</th><th>親リーチ</th><th>備考</th></tr>
+        <tr><td><strong>良形テンパイ・打点あり</strong></td><td class="ok">PUSH</td><td class="ok">PUSH</td><td>差し込み覚悟で前へ</td></tr>
+        <tr><td><strong>愚形テンパイ・1翻のみ</strong></td><td>SITUATIONAL</td><td class="ng">PULL</td><td>親リーチには合わない</td></tr>
+        <tr><td><strong>1シャンテン・良形 + ドラ</strong></td><td class="ok">PUSH</td><td>SITUATIONAL</td><td>巡目が浅ければ押せる</td></tr>
+        <tr><td><strong>1シャンテン・愚形</strong></td><td class="ng">PULL</td><td class="ng">PULL</td><td>降りるが正解</td></tr>
+        <tr><td><strong>2シャンテン以上</strong></td><td class="ng">PULL</td><td class="ng">PULL</td><td>無条件でベタオリ</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> CASE / 押せない手の典型</div>
+      <h3 class="card-h">こんな1シャンテンで<span class="ac">押している</span>と pt は溶ける</h3>
+
+      <div class="hand-board">
+        <div class="hand-label">手牌13枚 <span class="meta">対面リーチ／ 9巡目／ ドラ：表示</span></div>
+        <div class="hand">
+          <div class="hblock bad">
+            <span class="t-render" data-tile="m1"></span>
+            <span class="t-render" data-tile="m2"></span>
+            <span class="hblock-lbl">PEN</span>
+          </div>
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="m5"></span>
+            <span class="t-render" data-tile="m6"></span>
+            <span class="t-render" data-tile="m7"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock bad">
+            <span class="t-render" data-tile="p3"></span>
+            <span class="t-render" data-tile="p5"></span>
+            <span class="hblock-lbl">KAN</span>
+          </div>
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="s2"></span>
+            <span class="t-render" data-tile="s3"></span>
+            <span class="t-render" data-tile="s4"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock jantai">
+            <span class="t-render" data-tile="p8"></span>
+            <span class="t-render" data-tile="p8"></span>
+            <span class="hblock-lbl">HEAD</span>
+          </div>
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="m9" data-state="danger"></span>
+            <span class="hblock-lbl">FLOAT</span>
+          </div>
+        </div>
+        <div class="caption-box">
+          ペンチャン＋カンチャン残り、テンパイしても<strong>ペン3m or カン4p</strong>の愚形リーチのみ。<br>
+          そして 9m が <strong>無スジ・現物でない</strong>、つまり<em>放銃候補</em>。<br>
+          この手で押す価値はゼロ ── 9m を切らずに <strong>安全牌でベタオリ</strong> が正解。
+        </div>
+      </div>
+
+      <div class="alert warn">
+        <strong>テンパイでも降りる勇気。</strong>愚形・打点なし・親リーチ受け。この3つが重なったら、テンパイしていても押す価値が無い。
+      </div>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_04_alert.png" alt="凛・重要ポイント"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.02 KEYPOINT</span></div>
+        <div class="rin-bubble">
+          雀傑帯から先で<em>勝つ人</em>と、ずっと雀士帯を行き来する人。<br>
+          差はだいたいここ ── <strong>「降りるべき場面で降りられるか」</strong>です。<br>
+          押せない手で押すのは、<strong>ハネ満放銃の入口</strong>。憶えておいてください。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SEC3: ベタオリ ━━━━━━━━━━━━ -->
+<section id="sec3" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+      <span>&gt;_BETAORI</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.03</span> <span class="label">_BETAORI</span> <span class="cursor"></span></div>
+    <h2 class="h-display">ベタオリ ＝ <span class="ac">安全度ランク</span><br>を覚えるだけ。</h2>
+    <p class="lede">放銃さえしなければ、最悪でも<span class="em">3着</span>で済む。<br>現物＞字牌＞スジ＞壁 ── 5段階のランクを覚えれば、ベタオリは怖くない。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_04_alert.png" alt="凛・解説"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.03 OPEN</span></div>
+        <div class="rin-bubble">
+          押し引きで「降りる」と決めたなら、次は<strong>降り方</strong>です。<br>
+          闇雲に切るとせっかく降りても放銃して台無し。<em>5段階の安全度ランク</em>を覚えてしまいましょう。<br>
+          これを知っているだけで、<strong>放銃率が体感3割減</strong>します。
+        </div>
+      </div>
+    </div>
+
+    <div class="def-box">
+      <span class="term">GENBUTSU</span>
+      <div class="body">
+        <strong>相手が捨てている牌（現物）</strong>。フリテン規定があるため、<strong>絶対に当たらない</strong>。最強の安全牌。
+      </div>
+    </div>
+
+    <div class="def-box">
+      <span class="term">SUJI</span>
+      <div class="body">
+        <strong>相手の捨牌から、両面待ちにならない数字を推定する</strong>方法。<br>
+        例：相手が4mを切っていれば、1m と 7m は <strong>4-5m / 3-4m の両面待ちには当たらない</strong>（＝スジ）。
+      </div>
+    </div>
+
+    <div class="def-box">
+      <span class="term">KABE / NOCHANCE</span>
+      <div class="body">
+        ある数字が場に <strong>4枚見えている</strong>と、その牌を含む両面待ちは存在しなくなる。<br>
+        例：5m が4枚見え → 4-5m / 5-6m 両面は不可能 ＝ <strong>3m / 6m / 7m が安全</strong>。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> RANK / 安全度の5段階</div>
+      <h3 class="card-h">この<span class="ac">順序</span>で切る</h3>
+
+      <div class="flow-boxes">
+        <div class="flow-box accent">現物</div>
+        <div class="flow-arrow">&gt;</div>
+        <div class="flow-box accent">字牌生牌</div>
+        <div class="flow-arrow">&gt;</div>
+        <div class="flow-box">壁／ノーチャンス</div>
+        <div class="flow-arrow">&gt;</div>
+        <div class="flow-box">両無スジ／片無スジ</div>
+        <div class="flow-arrow">&gt;</div>
+        <div class="flow-box">無スジ中張牌</div>
+      </div>
+
+      <table class="info-table">
+        <tr><th>RANK</th><th>種類</th><th>当たる可能性</th><th>例</th></tr>
+        <tr><td class="num">1</td><td><strong>現物</strong></td><td class="ok">0%</td><td>相手の河にある牌そのもの</td></tr>
+        <tr><td class="num">2</td><td><strong>字牌生牌（残3枚）</strong></td><td class="ok">単騎・シャンポンのみ</td><td>誰も切ってない東・南など</td></tr>
+        <tr><td class="num">3</td><td><strong>壁・ノーチャンス</strong></td><td class="ok">両面なし</td><td>5m 4枚見え時の3m/6m/7m</td></tr>
+        <tr><td class="num">4</td><td><strong>スジ（両面で当たらない）</strong></td><td>SITUATIONAL</td><td>4切れの1-7、5切れの2-8</td></tr>
+        <tr><td class="num">5</td><td><strong>無スジ中張牌（4・5・6）</strong></td><td class="ng">最も危険</td><td>誰も切ってない5m など</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> CASE / 相手リーチ時の手牌例</div>
+      <h3 class="card-h">この手なら<span class="ac">どれを切るか</span></h3>
+
+      <div class="hand-board">
+        <div class="hand-label">自分の手牌（部分） <span class="meta">対面リーチ受け／ 自分は2シャンテン → ベタオリ確定</span></div>
+        <div class="hand">
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="m5" data-state="safe"></span>
+            <span class="hblock-lbl">現物</span>
+          </div>
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="zN" data-state="safe"></span>
+            <span class="hblock-lbl">字牌生</span>
+          </div>
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="p3" data-state="suji"></span>
+            <span class="hblock-lbl">スジ</span>
+          </div>
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="s7" data-state="suji"></span>
+            <span class="hblock-lbl">片スジ</span>
+          </div>
+          <div class="hblock isolated">
+            <span class="t-render" data-tile="s5" data-state="danger"></span>
+            <span class="hblock-lbl">無スジ</span>
+          </div>
+        </div>
+        <div class="caption-box">
+          ベタオリの切順は <strong>左から順に</strong>：①現物 5m → ②字牌生牌 北 → ③通っているスジの 3p → ④片スジの 7s → ⑤最後に手詰まり時のみ無スジ 5s。<br>
+          <strong>無スジ中張牌（特に4・5・6）は最後の手段</strong>。手の中に安全牌が無くなる前に、安全牌の「在庫」をストックしておくのが上級者。
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-title">&gt; CHECKLIST / 放銃しないための5項目</div>
+      <ul>
+        <li>リーチが入ったら、まず<strong>自分の手牌から現物を3枚以上ストック</strong>できているか確認</li>
+        <li>手牌が2シャンテン以上なら<strong>無条件でベタオリ</strong>。テンパイ取りに行かない</li>
+        <li>切る順序は <strong>現物 → 字牌生牌 → 壁 → スジ</strong>。この順番を絶対に崩さない</li>
+        <li>序盤から<strong>字牌や端牌を残しておく</strong>習慣（リーチ受けの保険）</li>
+        <li>無スジ中張牌（4・5・6）を切るのは、本当に他に何も無い時だけ</li>
+      </ul>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_03_think.png" alt="凛・思考"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.03 KEYPOINT</span></div>
+        <div class="rin-bubble">
+          ベタオリのキモは<em>「降り始めるタイミング」</em>。<br>
+          手詰まりしてからじゃ遅いんです。<strong>リーチ宣言の瞬間</strong>に、安全牌が3枚以上あるかチェック。<br>
+          無ければその巡からもう、安全牌キープモードに入ってください。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SEC4: 鳴き判断 ━━━━━━━━━━━━ -->
+<section id="sec4" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+      <span>&gt;_NAKI_HANDAN</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.04</span> <span class="label">_NAKI_HANDAN</span> <span class="cursor"></span></div>
+    <h2 class="h-display">鳴き ＝ <span class="ac">役・打点・速度</span><br>の3軸で決める。</h2>
+    <p class="lede">「鳴ける気がしたから鳴いた」は、<span class="em">最悪のNG</span>。<br>役の保証・打点の見込み・速度のメリットがあるかを、毎回スキャンする。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_02_point.png" alt="凛・解説"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.04 OPEN</span></div>
+        <div class="rin-bubble">
+          鳴き判断は<em>3軸スキャン</em>。<strong>役・打点・速度</strong>の3つを、鳴く前に頭の中で確認します。<br>
+          役なし副露（＝チョンボ予備軍）、これをやめるだけで雀傑帯が見えてきますよ。<br>
+          チェックは<strong>たった3秒</strong>。慣れれば反射でできます。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> RULE / 鳴き判断の3軸スキャン</div>
+      <h3 class="card-h">この<span class="ac">3つ全部YES</span>なら鳴く</h3>
+
+      <ol class="step-list">
+        <li class="step-item">
+          <div class="step-num">[ 01 ]</div>
+          <div class="step-content">
+            <strong>役は確実にあるか？</strong>
+            <p>役牌・タンヤオ・トイトイ・ホンイツ・チャンタなど、<span class="em">門前限定の役（ピンフ・リーチ・ツモ）に依存していないか</span>を確認。役牌のポンが最も安全。</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">[ 02 ]</div>
+          <div class="step-content">
+            <strong>打点は5200点以上見込めるか？</strong>
+            <p>役牌＋ドラ1 ／ タンヤオ＋ドラ1 ／ホンイツ単独 など。<span class="em">1翻ノミ手は鳴く価値が薄い</span>（特に副露で守備力が下がるため）。</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">[ 03 ]</div>
+          <div class="step-content">
+            <strong>速度メリットがあるか？</strong>
+            <p>鳴いて<span class="em">確実に1シャンテン進む</span>か（テンパイに直結するか）。鳴いても2シャンテンのまま、なら鳴く意味なし。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="two-col">
+      <div class="two-col-box merit">
+        <div class="label">[NAKE] 鳴く価値あり</div>
+        <div class="ttl">役・打点・速度が揃う</div>
+        <div class="body">
+          ・<strong>役牌の対子＋ドラあり</strong>でテンパイ近い<br>
+          ・<strong>タンヤオ＋ドラ2</strong>の好形<br>
+          ・<strong>ホンイツ・トイトイ</strong>の見込み<br>
+          ・親番で<strong>連荘狙い</strong>のスピード優先
+        </div>
+      </div>
+      <div class="two-col-box demerit">
+        <div class="label">[NG] 鳴いてはいけない</div>
+        <div class="ttl">役無し・打点無し・形無し</div>
+        <div class="body">
+          ・<strong>役なし副露</strong>（後付け禁止ルールで即チョンボ）<br>
+          ・1翻ノミ手で<strong>守備力を捨てる</strong>愚行<br>
+          ・<strong>2シャンテン以上</strong>からの先鳴き<br>
+          ・<strong>ピンフ崩壊</strong>（門前役を諦める覚悟がないなら鳴かない）
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> CASE / 役牌ポン即テンパイの典型</div>
+      <h3 class="card-h">この形なら<span class="ac">迷わずポン</span></h3>
+
+      <div class="hand-board">
+        <div class="hand-label">中ポン後の手牌 <span class="meta">役確定 ／ 打点：中＋ドラ＝5200 ／ 形：1シャンテン</span></div>
+        <div class="hand">
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="zC"></span>
+            <span class="t-render" data-tile="zC"></span>
+            <span class="t-render" data-tile="zC"></span>
+            <span class="hblock-lbl">PON 中</span>
+          </div>
+          <div class="hblock taatsu">
+            <span class="t-render" data-tile="m4"></span>
+            <span class="t-render" data-tile="m5"></span>
+            <span class="hblock-lbl">RYANMEN</span>
+          </div>
+          <div class="hblock mentsu">
+            <span class="t-render" data-tile="p6"></span>
+            <span class="t-render" data-tile="p7"></span>
+            <span class="t-render" data-tile="p8"></span>
+            <span class="hblock-lbl">MENTSU</span>
+          </div>
+          <div class="hblock taatsu">
+            <span class="t-render" data-tile="s5"></span>
+            <span class="t-render" data-tile="s6"></span>
+            <span class="hblock-lbl">RYANMEN</span>
+          </div>
+          <div class="hblock jantai">
+            <span class="t-render" data-tile="s2"></span>
+            <span class="t-render" data-tile="s2"></span>
+            <span class="hblock-lbl">HEAD</span>
+          </div>
+        </div>
+        <div class="caption-box">
+          中ポンで<strong>役確定</strong>。両面ターツ2つに頭固定の好形1シャンテン。<br>
+          <strong>3軸スキャン全YES</strong>： ① 役（中）あり ② 打点（中＋ドラ＝5200点）あり ③ 速度（鳴き前テンパイ→鳴き後即テンパイ近い）あり。<br>
+          こういう手は<strong>遠慮なく鳴く</strong>。むしろ鳴かない方が損。
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">最悪パターン ＝ <span class="keyphrase">役なし副露</span></div>
+      <div class="ex-body">
+        <strong>「タンヤオつけられそうだから」「形が良くなりそうだから」</strong>と曖昧な理由で鳴くと、結局役が確定せず<strong>アガれない手</strong>になる。<br>
+        雀魂は「アガリ放棄」になっても罰符は無いが、<strong>守備力が下がった分の放銃リスクは残る</strong>。これが pt 流出の隠れた原因。<br><br>
+        <strong>鉄則：</strong>鳴くなら<span class="keyphrase">役が確定</span>してから。確定しないなら門前で進める。
+      </div>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_04_alert.png" alt="凛・重要ポイント"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.04 KEYPOINT</span></div>
+        <div class="rin-bubble">
+          覚え方は <strong>「役・点・速」</strong>の3文字。<br>
+          鳴きたい瞬間に頭の中で<em>「役・点・速、全部YES？」</em>と問い直す。1つでもNOなら門前を維持。<br>
+          シンプルですが、これだけで<strong>副露率の質</strong>が劇的に変わります。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SEC5: 順位意識 ━━━━━━━━━━━━ -->
+<section id="sec5" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+      <span>&gt;_RANK_AWARENESS</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.05</span> <span class="label">_RANK_AWARENESS</span> <span class="cursor"></span></div>
+    <h2 class="h-display">順位意識 ＝ <span class="ac">ラス回避</span><br>＞トップ取り。</h2>
+    <p class="lede">雀魂の段位戦は <span class="em">ラスを引かない打ち手</span> が pt を伸ばす。<br>「2着でいい」と割り切れる人ほど、雀傑昇段は早い。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_03_think.png" alt="凛・思考"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.05 OPEN</span></div>
+        <div class="rin-bubble">
+          最後の章は<em>全体観</em>のお話。<br>
+          雀魂の銅／銀の間（雀士帯）の pt 計算は <strong>1着 +90、2着 +45、3着 0、4着 -90 〜 -135</strong>。<br>
+          つまり、<strong>4着のダメージが圧倒的にデカい</strong>。トップを狙うより、4着を回避する打ち方の方が pt は伸びるんです。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> POINT_TABLE / 雀魂 銅／銀の間 pt</div>
+      <h3 class="card-h">数字で見る<span class="ac">ラス回避の重要性</span></h3>
+
+      <table class="info-table">
+        <tr><th>順位</th><th>銅の間 / 銀の間 pt</th><th>備考</th></tr>
+        <tr><td>1着</td><td class="ok">+ 90 pt</td><td>狙うべきだが必須ではない</td></tr>
+        <tr><td>2着</td><td class="ok">+ 45 pt</td><td>これが基準</td></tr>
+        <tr><td>3着</td><td>± 0 pt</td><td>微マイナスでも実質ノーダメージ</td></tr>
+        <tr><td>4着</td><td class="ng">- 105 〜 -135 pt</td><td>1着の<strong>1.3倍以上</strong>のマイナス</td></tr>
+      </table>
+
+      <div class="alert tip">
+        <strong>結論：</strong>「1着取らなきゃ」より「<strong>4着だけは絶対回避</strong>」のマインドセットの方が、<strong>同じ実力でも pt は早く貯まる</strong>。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> STRATEGY / 点棒状況別の方針</div>
+      <h3 class="card-h">点棒で<span class="ac">打ち方を切り替える</span></h3>
+
+      <table class="info-table">
+        <tr><th>状況</th><th>方針</th><th>具体行動</th></tr>
+        <tr><td><strong>東1〜南1（序盤）</strong></td><td class="ok">普通に手作り</td><td>ベース戦略を貫く。差はまだ無い</td></tr>
+        <tr><td><strong>トップ目（+10000以上）</strong></td><td>守備寄り</td><td>愚形リーチ見送り、放銃回避優先</td></tr>
+        <tr><td><strong>3着目（小差）</strong></td><td class="ok">通常</td><td>2着を取りに普通に攻める</td></tr>
+        <tr><td><strong>ラス目（-10000以下）</strong></td><td class="ng">攻め寄り</td><td>愚形でもリーチ。打点重視</td></tr>
+        <tr><td><strong>オーラス・ラス目</strong></td><td class="ng">3着浮上が目標</td><td>必要点数を逆算、跳満より直撃狙い</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> RULE / ラス回避の3原則</div>
+      <h3 class="card-h">ラスを引かないために<span class="ac">守る3つ</span></h3>
+
+      <div class="num-list">
+        <div class="num-item">
+          <div class="nidx">01</div>
+          <div>
+            <div class="ntop">RULE / DEFENSE</div>
+            <div class="nname">満貫以上の<span class="ac">放銃を絶対避ける</span></div>
+            <div class="ndesc">満貫放銃 = ラス直行。「ハネ満放銃」は2着→4着の即落下。親リーチには無理しない。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">02</div>
+          <div>
+            <div class="ntop">RULE / RHYTHM</div>
+            <div class="nname"><span class="ac">親番</span>を大事にする</div>
+            <div class="ndesc">親番は和了点が1.5倍。配牌・ツモが平凡でもとりあえずアガる方針で連荘を狙う。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">03</div>
+          <div>
+            <div class="ntop">RULE / OVERVIEW</div>
+            <div class="nname">オーラスは<span class="ac">必要点数</span>から逆算</div>
+            <div class="ndesc">「3着まであと何点？」「ラス回避にどれだけ必要？」を毎巡計算。打点を狙うか速度を狙うかが決まる。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">オーラス3着目の判断 ＝ <span class="keyphrase">必要点逆算</span></div>
+      <div class="ex-body">
+        オーラス3着、2着まで <strong>4000点差</strong> ── ロンで<strong>満貫直撃</strong>か、<strong>3900点ツモ</strong>で着順アップ。<br>
+        この場合、<span class="keyphrase">2着目の現物を狙って打牌</span>するなど「直撃」を意識した戦い方が有効。<br><br>
+        逆にラス目で <strong>満貫ツモでも3着浮上できない</strong> なら、<strong>跳満以上</strong>を狙って勝負手にする ── 状況で180度方針が変わるのが終盤戦。
+      </div>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_04_alert.png" alt="凛・重要ポイント"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.05 KEYPOINT</span></div>
+        <div class="rin-bubble">
+          雀士帯で停滞している方の多くは<em>「いつもトップを狙う」</em>打ち方をしています。<br>
+          これ、実は <strong>4着率が高くなる打ち方</strong>でもあるんです。<br>
+          雀傑帯までは<strong>「2着は勝ち、3着は引き分け、4着が負け」</strong>と思って打つくらいで、ちょうどいいですよ。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ SUMMARY ━━━━━━━━━━━━ -->
+<section id="summary" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+      <span>&gt;_SUMMARY</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.06</span> <span class="label">_SUMMARY</span> <span class="cursor"></span></div>
+    <h2 class="h-display">5要素を、<br><span class="ac">1枚で振り返る。</span></h2>
+    <p class="lede">この講義のメッセージは1つだけ ── <span class="em">「攻め2 / 守り2 / 全体観1」のバランスで pt は貯まる</span>。<br>明日の卓で、まず1つから意識してみてください。</p>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_05_smile.png" alt="凛・笑顔"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.06 OPEN</span></div>
+        <div class="rin-bubble">
+          ここまでお疲れさまでした。<br>
+          全部いっぺんに身につけようとしなくて大丈夫。<em>1局につき1つだけ意識する</em> ── これで十分です。<br>
+          下に<strong>5箇条のチェックリスト</strong>を置いておきます。卓を立てる前に、毎回ひと目見てから始めてください。
+        </div>
+      </div>
+    </div>
+
+    <div class="keyform-grid">
+      <div class="keyform-card">
+        <div class="kf-label">KEY_FORM.01 / EFFICIENCY</div>
+        <div class="kf-tiles">
+          <span class="t-render" data-tile="m4" data-state="waiting"></span>
+          <span class="t-render" data-tile="m5" data-state="waiting"></span>
+        </div>
+        <div class="kf-name">両面ターツ</div>
+        <div class="kf-desc">受け入れ8枚。すべての形の基準値。</div>
+      </div>
+      <div class="keyform-card">
+        <div class="kf-label">KEY_FORM.02 / DEFENSE</div>
+        <div class="kf-tiles">
+          <span class="t-render" data-tile="m5" data-state="safe"></span>
+          <span class="t-render" data-tile="zN" data-state="safe"></span>
+          <span class="t-render" data-tile="p3" data-state="suji"></span>
+        </div>
+        <div class="kf-name">安全牌スタック</div>
+        <div class="kf-desc">現物・字牌・スジを常に手にストック。</div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="ex-title">この講義の核心ワンフレーズ</div>
+      <div class="ex-body">
+        <span class="keyphrase">トップを狙う前に、ラスを切る</span>。<br><br>
+        雀士から雀傑への昇段は、<strong>「攻める力 ＋ 降りる力 ＋ 順位を読む力」</strong>のバランスで決まる。<br>
+        和了率を1%上げるより、<strong>放銃率を1%下げる</strong>方が pt は早く貯まる。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="gt">&gt;</span> ACTION_ITEMS / 5箇条チェックリスト</div>
+      <div class="num-list">
+        <div class="num-item">
+          <div class="nidx">01</div>
+          <div>
+            <div class="ntop">RULE / EFFICIENCY</div>
+            <div class="nname">打牌に迷ったら<span class="ac">受け入れ枚数</span>を数える</div>
+            <div class="ndesc">「両面 ＞ 対子 ＞ カンチャン ≧ ペンチャン」。形のクオリティで進む。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">02</div>
+          <div>
+            <div class="ntop">RULE / PUSH_PULL</div>
+            <div class="nname">押す3条件・降りる3条件で<span class="ac">迷いを消す</span></div>
+            <div class="ndesc">テンパイ・打点5200・親リーチでない。1つでも欠けたら降り寄り。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">03</div>
+          <div>
+            <div class="ntop">RULE / DEFENSE</div>
+            <div class="nname">安全牌は<span class="ac">現物→字牌→壁→スジ</span>の順</div>
+            <div class="ndesc">無スジ中張牌（4・5・6）は最後の手段。安全牌は早めにストック。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">04</div>
+          <div>
+            <div class="ntop">RULE / NAKI</div>
+            <div class="nname">鳴く時は<span class="ac">「役・点・速」3軸全YES</span></div>
+            <div class="ndesc">役なし副露は撲滅。1翻ノミ手で守備を捨てない。</div>
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="nidx">05</div>
+          <div>
+            <div class="ntop">RULE / RANK</div>
+            <div class="nname"><span class="ac">トップより、ラス回避</span>を優先する</div>
+            <div class="ndesc">2着OK、3着OK、4着NG。点棒状況に応じて方針を切り替える。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-title">&gt; CHECKLIST / 卓を立てる前に</div>
+      <ul>
+        <li>配牌時に<strong>シャンテン数を即座に数える</strong>（1シャンテンか2シャンテンかで方針が変わる）</li>
+        <li>誰かのリーチが入った瞬間に、<strong>手の中の安全牌を確認</strong>する</li>
+        <li>テンパイしたら<strong>「愚形か良形か」「打点があるか」</strong>でリーチ／ダマを決める</li>
+        <li>鳴きたい瞬間に<strong>「役・点・速、全YES？」</strong>と頭の中で問い直す</li>
+        <li>南場以降は<strong>順位</strong>を毎巡計算（自分は今何着？ラスまで何点？）</li>
+      </ul>
+    </div>
+
+    <div class="rin-dialog">
+      <div class="rin-avatar"><img src="character/rin_01_hero.png" alt="凛・自信"></div>
+      <div>
+        <div class="rin-name">凛 <span class="tag">// CH.06 CLOSE</span></div>
+        <div class="rin-bubble">
+          雀傑昇段は、<em>センスではなく習慣</em>です。<br>
+          今日の5要素を、明日の1局で<strong>1つだけ</strong>意識する ── それを30局続ければ、必ず手応えが出ます。<br>
+          それでは、よい雀生を。雀傑の世界でまたお会いしましょう。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━ RESOURCES ━━━━━━━━━━━━ -->
+<section id="videos" class="section">
+  <div class="bg-marquee top">
+    <div class="bg-marquee-track">
+      <span>&gt;_RESOURCES</span><span class="sep">&gt;</span>
+      <span>&gt;_RESOURCES</span><span class="sep">&gt;</span>
+      <span>&gt;_RESOURCES</span><span class="sep">&gt;</span>
+      <span>&gt;_RESOURCES</span><span class="sep">&gt;</span>
+      <span>&gt;_RESOURCES</span><span class="sep">&gt;</span>
+    </div>
+  </div>
+
+  <div class="section-inner">
+    <div class="prompt"><span class="gt">&gt;</span> <span class="num">CH.07</span> <span class="label">_RESOURCES</span> <span class="cursor"></span></div>
+    <h2 class="h-display">参考リンク ＆<br><span class="ac">推奨ソース。</span></h2>
+    <p class="lede">本講義はネット上の段位戦解説・上達指南記事を参考に再構成したものです。<br>さらに深く学びたい方は<span class="em">下記リンク</span>もご参考に。</p>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%9B%80%E9%AD%82+%E9%9B%80%E5%82%91+%E6%98%87%E6%AE%B5" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「雀魂 雀傑 昇段」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">プロ雀士・段位戦講座の動画が多数。実戦譜の解説で押し引きの感覚を磨ける。</div>
+    </a>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%BA%BB%E9%9B%80+%E7%89%8C%E5%8A%B9%E7%8E%87" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「麻雀 牌効率」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">5ブロック理論・両面 vs 愚形・受け入れ枚数の解説動画が豊富。</div>
+    </a>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%BA%BB%E9%9B%80+%E3%83%99%E3%82%BF%E3%82%AA%E3%83%AA" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「麻雀 ベタオリ」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">スジ・壁・字牌の扱い方、降り方の手順を学ぶ。雀傑昇段の最重要科目。</div>
+    </a>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%BA%BB%E9%9B%80+%E6%8A%BC%E3%81%97%E5%BC%95%E3%81%8D" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「麻雀 押し引き」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">放銃を避ける判断軸・期待値計算をプロ雀士が解説。</div>
+    </a>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%BA%BB%E9%9B%80+%E9%B3%B4%E3%81%8D%E5%88%A4%E6%96%AD" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「麻雀 鳴き判断」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">役牌ポン・タンヤオ仕掛けの基準。役なし副露を避ける考え方。</div>
+    </a>
+
+    <a class="video-link-card" href="https://www.youtube.com/results?search_query=%E9%9B%80%E9%AD%82+%E3%83%A9%E3%82%B9%E5%9B%9E%E9%81%BF" target="_blank" rel="noopener">
+      <div class="vc-source">SOURCE / YOUTUBE_SEARCH</div>
+      <div class="vc-title">「雀魂 ラス回避」検索結果<span class="vc-arrow">→</span></div>
+      <div class="vc-desc">順位戦特有の戦略。トップ取りより4着回避を重視する考え方。</div>
+    </a>
+
+    <div class="alert tip" style="margin-top:24px">
+      <strong>動画派の方は</strong>YouTubeで「<strong>雀魂 雀傑 昇段</strong>」「<strong>麻雀 牌効率</strong>」「<strong>麻雀 ベタオリ</strong>」で検索を。プロ雀士の解説動画が多数見つかります。<br>
+      <strong>書籍派の方は</strong>『現代麻雀技術論』『勝つための現代麻雀技術論』など、データに基づいた打ち方を解説した書籍がおすすめ。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const KANJI = ['一','二','三','四','五','六','七','八','九'];
+const HONORS = {
+  E:['東','east'], S:['南','south'], W:['西','west'], N:['北','north'],
+  H:['白','haku'], F:['發','hat'], C:['中','chun']
+};
+function buildTile(code, state) {
+  const t = code[0], n = parseInt(code[1]);
+  let inner = '', cls = '';
+  if (t==='m') { cls='m'; inner=`<span class="tn">${KANJI[n-1]}</span><span class="ts">萬</span>`; }
+  else if (t==='p') { cls='p'; inner=`<div class="p-dots p${n}">${'<div class="p-dot"></div>'.repeat(n)}</div>`; }
+  else if (t==='s') { cls='s'; inner=`<div class="s-sticks s${n}">${'<div class="s-stick"></div>'.repeat(n)}</div>`; }
+  else if (t==='z') { const [ch,zc]=HONORS[code[1]]||['?','']; cls=`z ${zc}`; inner=`<span class="tn">${ch}</span>`; }
+  const stCls = state ? ` ${state}` : '';
+  return `<div class="tile${stCls} ${cls}">${inner}</div>`;
+}
+document.querySelectorAll('.t-render').forEach(el => {
+  const code=el.dataset.tile||'', state=el.dataset.state||'';
+  el.outerHTML = buildTile(code, state);
+});
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.video-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
